@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>James Louis — Product Manager</title>
+<meta name="description" content="James Louis — growth and monetization Product Manager for consumer mobile and subscription products. 15+ years building mobile and games; PM at Kiddopia.">
+<meta property="og:title" content="James Louis — Product Manager">
+<meta property="og:description" content="Growth & monetization PM with an engineer's depth — subscription funnels, pricing, retention. A decade-plus in gaming and edtech that transfers anywhere consumers subscribe.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://semajlo.github.io/assets/james-passport.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='bold' fill='white' text-anchor='middle'%3EJL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Apple-grade typography on a Backal-style minimal personal page: white, monochrome, one blue, soft scroll reveals, one black flagship band. */
+:root{
+  --bg:#ffffff;
+  --ink:#1d1d1f;
+  --grey:#6e6e73;
+  --hairline:#d2d2d7;
+  --blue:#d06140; /* terracotta sampled from the t-shirt in the profile photo, rgb(208,97,64) */
+  --band:#000000;
+  --band-ink:#f5f5f7;
+  --band-grey:#a1a1a6;
+  --card:#f5f5f7;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Inter",Inter,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font);
+  font-size:17px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:980px; margin:0 auto}
+.narrow{max-width:760px; margin-inline:auto}
+a{color:var(--blue); text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{margin:0; font-weight:700; letter-spacing:-.022em; text-wrap:balance}
+img{max-width:100%; display:block}
+
+/* Reveal animation: visible at rest; .js hides, IO reveals */
+.reveal{opacity:1; transform:none}
+html.js .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1)}
+html.js .reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  html.js .reveal{opacity:1; transform:none; transition:none}
+}
+
+/* Nav */
+nav{
+  display:flex; justify-content:space-between; align-items:center;
+  padding-block:22px; max-width:980px; margin:0 auto;
+}
+nav .mono{
+  width:40px; height:40px; border:1.5px solid var(--ink); border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:15px; letter-spacing:0; color:var(--ink);
+}
+nav .links{display:flex; gap:26px; font-size:14px; font-weight:500}
+nav .links a{color:var(--ink)}
+nav .links a:hover{color:var(--blue); text-decoration:none}
+
+/* Hero */
+.hero{padding-block:72px 90px}
+.hero .portrait{
+  width:176px; height:auto; border-radius:14px;
+  margin-bottom:46px; box-shadow:0 10px 40px rgba(0,0,0,.18);
+}
+.hero h1{
+  font-size:clamp(34px,6vw,58px); font-weight:700; line-height:1.12; letter-spacing:-.025em;
+  max-width:21ch;
+}
+.hero h1 a{border-bottom:3px solid var(--hairline); color:inherit}
+.hero h1 a:hover{border-color:var(--blue); color:var(--blue); text-decoration:none}
+.hero .sub{font-size:clamp(18px,2.4vw,22px); color:var(--grey); max-width:52ch; margin:30px 0 0; line-height:1.5}
+.hero .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:38px}
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  border-radius:980px; padding:11px 22px; font-size:15px; font-weight:500;
+  background:var(--blue); color:#fff; border:none; cursor:pointer; font-family:inherit;
+}
+.btn:hover{background:#e0714b; text-decoration:none}
+.btn.ghost{background:transparent; color:var(--blue); border:1px solid var(--blue)}
+.btn.ghost:hover{background:var(--blue); color:#fff}
+
+/* Section headers */
+.kicker{font-size:13px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--grey); margin:0 0 10px}
+section{padding-block:70px}
+.rule{border:none; border-top:1px solid var(--hairline); margin:0}
+
+/* Belief */
+.belief p{
+  font-size:clamp(24px,3.6vw,36px); font-weight:600; letter-spacing:-.02em; line-height:1.3;
+  margin:0; max-width:30ch;
+}
+.belief p span{color:var(--grey)}
+
+/* Flagship black band */
+.band{
+  background:var(--band); color:var(--band-ink);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px))) calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:100px;
+}
+.band .center{text-align:center}
+.band h2{
+  font-size:clamp(38px,7vw,72px); font-weight:700; letter-spacing:-.028em; line-height:1.05;
+}
+.band .lede{
+  font-size:clamp(18px,2.6vw,24px); color:var(--band-grey); font-weight:500;
+  max-width:46ch; margin:26px auto 0; line-height:1.45;
+}
+.band .lede b{color:var(--band-ink); font-weight:600}
+.shots{display:grid; grid-template-columns:1fr; gap:28px; margin-top:70px}
+.shot{border-radius:18px; overflow:hidden; background:#101013; box-shadow:0 20px 70px rgba(0,0,0,.55); border:1px solid #2a2a2e}
+.shot img{width:100%}
+html.js .shot{transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.shot:hover{transform:scale(1.012)}
+@media (prefers-reduced-motion: reduce){ .shot:hover{transform:none} }
+.shot-cap{font-size:14px; color:var(--band-grey); text-align:center; margin-top:14px}
+.band-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:76px}
+.band-stat{text-align:center}
+.band-stat b{display:block; font-size:clamp(28px,4.5vw,44px); font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.band-stat span{font-size:14px; color:var(--band-grey); display:block; margin-top:6px; line-height:1.4}
+@media (max-width:640px){ .band-stats{grid-template-columns:1fr; gap:30px} }
+.band-detail{max-width:62ch; margin:70px auto 0; color:var(--band-grey); font-size:16.5px}
+.band-detail strong{color:var(--band-ink); font-weight:600}
+.band-detail p{margin:0 0 16px}
+
+/* Selected work */
+.work-item{padding-block:46px; border-top:1px solid var(--hairline)}
+.work-item:first-of-type{border-top:none}
+.work-item h3{font-size:clamp(24px,3.4vw,32px); font-weight:700; letter-spacing:-.022em}
+.work-item .meta{font-size:14px; color:var(--grey); margin:8px 0 16px; font-weight:500}
+.work-item .metric{color:var(--blue); font-weight:700; font-variant-numeric:tabular-nums}
+.work-item p{margin:0; max-width:68ch; color:#424245; font-size:17px}
+
+/* Career */
+.career{display:flex; flex-direction:column; gap:0}
+.career-row{
+  display:grid; grid-template-columns:200px 1fr; gap:24px;
+  padding-block:26px; border-top:1px solid var(--hairline);
+}
+.career-row:first-child{border-top:none}
+.career-row .yrs{font-size:14px; font-weight:600; color:var(--grey); font-variant-numeric:tabular-nums; padding-top:3px}
+.career-row h3{font-size:19px; font-weight:600; letter-spacing:-.01em}
+.career-row p{margin:6px 0 0; color:var(--grey); font-size:15.5px; max-width:60ch}
+@media (max-width:640px){ .career-row{grid-template-columns:1fr; gap:4px} }
+
+/* Contact */
+.contact-sec{display:grid; grid-template-columns:1fr 340px; gap:60px; align-items:center}
+@media (max-width:760px){ .contact-sec{grid-template-columns:1fr} .contact-sec .photo{order:-1; max-width:300px} }
+.contact-sec h2{font-size:clamp(34px,5.5vw,54px); letter-spacing:-.025em; line-height:1.1}
+.contact-sec .photo img{border-radius:20px; box-shadow:0 18px 60px rgba(0,0,0,.18)}
+.contact-sec p{color:var(--grey); max-width:46ch; font-size:18px; margin:20px 0 30px}
+.pill-row{display:flex; flex-wrap:wrap; gap:12px}
+.copied{font-weight:600}
+
+/* Footer */
+footer{padding-block:30px 44px; border-top:1px solid var(--hairline); color:var(--grey); font-size:13.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px}
+footer a{color:var(--grey)}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="mono">JL</span>
+  <div class="links">
+    <a href="#work">Work</a>
+    <a href="#career">Career</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <img class="portrait reveal" src="assets/james-profile.jpg" alt="James Louis" width="360" height="460">
+  <h1 class="reveal">Hi, I'm James Louis. Currently, I'm a Product Manager at <a href="https://www.kiddopia.com" target="_blank" rel="noopener">Kiddopia</a> based in Mumbai.</h1>
+  <p class="sub reveal">I build growth and monetization for consumer subscription products — fifteen years in mobile and games, twelve of them writing and leading the code myself. I speak fluent engineer, think in funnels, and ship — and when the tool my team needs doesn't exist, I build it myself.</p>
+  <div class="cta-row reveal">
+    <a class="btn" href="#work">See my work</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/jlopm" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="assets/James_Louis_PM_Resume.pdf" target="_blank" rel="noopener" download>Download resume</a>
+  </div>
+</header>
+
+<hr class="rule">
+
+<section class="belief wrap">
+  <p class="reveal">I believe the best product decisions happen where <span>data, engineering reality, and user trust</span> meet. A decade-plus in gaming and kids' edtech — earning the hardest trust there is, a parent's — taught me how, and it transfers anywhere consumers subscribe.</p>
+</section>
+
+<section class="band" id="flagship">
+  <div class="wrap center">
+    <p class="kicker reveal" style="color:var(--band-grey)">Flagship project · side-built, in active use</p>
+    <h2 class="reveal">Global Pricing Intelligence.</h2>
+    <p class="lede reveal">One question, answered for <b>175 markets</b>: what should a subscription cost here, so it's fair to a local family and sound for the business?</p>
+
+    <div class="shots">
+      <figure class="shot reveal" style="margin:0">
+        <img src="assets/dashboard-intelligence.webp" alt="Pricing Intelligence view: PPP and GDP-adjusted subscription pricing across 175 markets, with a command center showing 174 markets analysed, 169 pricing opportunities and a prioritized decisions list" loading="lazy">
+      </figure>
+      <figcaption class="shot-cap reveal">The Pricing Command Center — PPP/GDP benchmarks, confidence scoring, and a prioritized decision queue per market.</figcaption>
+      <figure class="shot reveal" style="margin:0">
+        <img src="assets/dashboard-pricing.webp" alt="All Product Pricing view: store price points for every product across all regions, filterable by store, app, subscription group and product, with CSV export" loading="lazy">
+      </figure>
+      <figcaption class="shot-cap reveal">Every price point for every product, every store, every region — searchable, comparable, exportable.</figcaption>
+    </div>
+
+    <div class="band-stats">
+      <div class="band-stat reveal"><b>175</b><span>markets priced against PPP &amp; GDP benchmarks</span></div>
+      <div class="band-stat reveal"><b>18,800+</b><span>Apple &amp; Google price points imported and indexed</span></div>
+      <div class="band-stat reveal"><b>30 min → sec</b><span>per pricing check, vs. drilling through store consoles</span></div>
+    </div>
+
+    <div class="band-detail reveal" style="text-align:left">
+      <p><strong>The problem.</strong> Apple and Google set international prices by exchange rate, not affordability — so a US-anchored price lands very differently in Oslo than in Jakarta. And just checking one price meant five levels of store-console screens and an unsearchable region list.</p>
+      <p><strong>What I built.</strong> A PPP-led pricing model with GDP per capita as a secondary signal, Apple and Google treated independently, recommendations snapped to valid platform price points, competitor pricing in view, and a transparent calculation chain — because a tool nobody can audit is a tool nobody trusts.</p>
+      <p><strong>The result.</strong> A shared reference for Product, UA, Marketing and Business. Guidance, never auto-changes: pricing stays a human decision — the tool makes it an informed one.</p>
+    </div>
+  </div>
+</section>
+
+<section id="apd" class="wrap">
+  <p class="kicker reveal">Case study · internal tooling, 0→1</p>
+  <div class="case">
+    <div class="case-head">
+      <span class="flag">Built solo · Deployed for the team</span>
+      <h3>App Product Dashboard</h3>
+      <p>One workspace for everything our stores know: the full product &amp; subscription catalogue across Apple and Google, competitor intelligence, and per-country price recommendations — built as a zero-dependency Node app and shipped to the team in the cloud.</p>
+    </div>
+    <div class="case-body">
+      <figure class="shot reveal" style="margin:22px 0 0; border-radius:14px; overflow:hidden; border:1px solid var(--line); box-shadow:0 12px 40px rgba(0,0,0,.12)">
+        <img src="assets/apd-catalogue.jpg" alt="Product and subscription catalogue: offerings, products, billing periods and regional pricing across Apple and Google, filterable by app, offering, region and country" loading="lazy" style="width:100%; display:block">
+      </figure>
+      <p class="shot-cap reveal" style="font-size:14px; color:var(--grey); text-align:center; margin:12px 0 0">The catalogue — every product, plan and regional price point across both stores, side by side.</p>
+      <figure class="shot reveal" style="margin:22px 0 0; border-radius:14px; overflow:hidden; border:1px solid var(--line); box-shadow:0 12px 40px rgba(0,0,0,.12)">
+        <img src="assets/apd-competitors.jpg" alt="Competitor Intelligence: rival apps' prices, updates and release notes, live in-app events, product pages, ratings and chart ranks, tracked across both stores" loading="lazy" style="width:100%; display:block">
+      </figure>
+      <p class="shot-cap reveal" style="font-size:14px; color:var(--grey); text-align:center; margin:12px 0 0">Competitor intelligence — rivals' prices, releases, live events and chart ranks, refreshed every 12 hours from public store pages.</p>
+      <figure class="shot reveal" style="margin:22px 0 0; border-radius:14px; overflow:hidden; border:1px solid var(--line); box-shadow:0 12px 40px rgba(0,0,0,.12)">
+        <img src="assets/apd-pricing.jpg" alt="Global Pricing Intelligence workspace: recommended price per country blending purchasing power, income level and competitor prices around a US anchor" loading="lazy" style="width:100%; display:block">
+      </figure>
+      <p class="shot-cap reveal" style="font-size:14px; color:var(--grey); text-align:center; margin:12px 0 0">Price recommendations per market — purchasing power, income and competitor medians blended around a US anchor.</p>
+      <div class="case-grid">
+        <div class="case-block">
+          <h4>What it does</h4>
+          <ul>
+            <li><strong>Catalogue</strong> — subscription products, offerings (via RevenueCat), win-back and promo offers across 6 apps on both stores, with store-vs-store comparison.</li>
+            <li><strong>Competitor intelligence</strong> — prices in all 175 App Store markets, app updates, live in-app events, product-page changes, daily ratings and chart ranks, with a change log and Slack digest.</li>
+            <li><strong>Pricing recommendations</strong> — per-country price suggestions blending purchasing-power parity, income levels and competitor medians, with the working shown.</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4>How it's built &amp; run</h4>
+          <ul>
+            <li><strong>Zero-dependency Node</strong> server — no framework, no packages; auto-syncs store data every 12 hours.</li>
+            <li><strong>Role-based access</strong> (admin / product / quality / guest) so QA, product and stakeholders each see what they need.</li>
+            <li><strong>Deployed to the cloud</strong> for daily team use, with self-service user management.</li>
+            <li>Screenshots show the built-in <strong>demo mode</strong> with fictional apps — real catalogue and pricing data stay internal.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Why it matters: product, QA and business stopped drilling through store consoles — one tool answers "what do we sell, at what price, and what are competitors doing" in seconds.</p>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <p class="kicker reveal">Selected work</p>
+  <div class="work-item reveal">
+    <h3>Dashboard creation</h3>
+    <p class="meta">Built solo, outside the roadmap · <span class="metric">2 internal tools in daily use</span></p>
+    <p>When a decision kept waiting on scattered data, I built the tool: the <a href="#flagship">Global Pricing Intelligence dashboard</a> (PPP and competitor benchmarking, 175 markets, 18,800+ price points) and the <a href="#apd">App Product Dashboard</a> (catalogue, competitor intelligence and price recommendations with role-based access). Both deployed to the cloud and used daily by product, QA and business.</p>
+  </div>
+  <div class="work-item reveal">
+    <h3>Ratings flow redesign</h3>
+    <p class="meta">Product Manager, Kiddopia · <span class="metric">+380% iOS · +310% Android</span></p>
+    <p>Cut the steps between a happy moment and the native ratings prompt. The share of users reaching the review prompt rose from about 1 in 10 to about 1 in 2: 10–12% to 48–50% on iOS and 45–46% on Android. The lift held across two test iterations (+38 pp on iOS and +35 pp on Android, both times), scaled past 10K in-app rating interactions, and shipped through phased regional rollouts to keep measurement clean.</p>
+  </div>
+  <div class="work-item reveal">
+    <h3>Sign-up rebuild</h3>
+    <p class="meta">Product Manager, Kiddopia · <span class="metric">48% → 97% completion</span></p>
+    <p>Made sign-up mandatory but frictionless — social login, fewer fields, clearer flow. Completion went from under half of users to near-total, giving every downstream team an identified user.</p>
+  </div>
+  <div class="work-item reveal">
+    <h3>Parental Corner</h3>
+    <p class="meta">Product Manager, Kiddopia · <span class="metric">2% → 7% engagement</span></p>
+    <p>Replaced a buried Settings screen with a dedicated parent space — retention, trust, purchase and referral touchpoints aimed directly at the decision-maker. Click-through more than tripled.</p>
+  </div>
+  <div class="work-item reveal">
+    <h3>Stripe as a second paywall</h3>
+    <p class="meta">Product Manager, Kiddopia · Trial conversion lift</p>
+    <p>Introduced a third-party payment path alongside the app stores and lifted install→trial conversion for churned users on both platforms. Still iterating.</p>
+  </div>
+  <div class="work-item reveal">
+    <h3>Limited Time Access</h3>
+    <p class="meta">Product Manager, Kiddopia · Fully rolled out</p>
+    <p>Designed and iterated a timed content-access mechanic to 100% rollout — lifting install→trial and trial→activation, and nudging reactivations. Informed by a device-level insight: iPads out-converted iPhones at every funnel step, so iPhone got the plan-screen redesign first.</p>
+  </div>
+  <div class="work-item reveal">
+    <h3>Win-back &amp; retention offers</h3>
+    <p class="meta">Product Manager, Kiddopia · Store-level saves</p>
+    <p>Enabled Apple Retention Messaging to catch cancellations with promo and plan-switch offers, plus App Store win-back offers that reactivate churned users from outside the app — and piloted a referral program across app, web and email as a lower-CAC acquisition channel.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="career" class="wrap">
+  <p class="kicker reveal">Career</p>
+  <div class="career">
+    <div class="career-row reveal">
+      <span class="yrs">2025 → Now</span>
+      <div><h3>Product Manager · Kiddopia</h3><p>Own mobile product across engagement, personalization, monetization, acquisition and retention — discovery and PRD through launch and measurement. Localization in 7+ languages; 0→1 subscriptions and retention APIs.</p></div>
+    </div>
+    <div class="career-row reveal">
+      <span class="yrs">2022 – 2025</span>
+      <div><h3>Technical Lead · Kiddopia</h3><p>Led engineering across iOS, Android, Unity and Cocos2dx — architecture to production. Translating business goals into technical solutions is what pulled me toward product.</p></div>
+    </div>
+    <div class="career-row reveal">
+      <span class="yrs">2014 – 2022</span>
+      <div><h3>Sr. Game Developer · Kiddopia</h3><p>Built and shipped the learning games and apps millions of kids use — eight years of hands-on craft in the product I now manage.</p></div>
+    </div>
+    <div class="career-row reveal">
+      <span class="yrs">2010 – 2014</span>
+      <div><h3>Game Developer · Spiel Studios, Webchutney, Games2win, Synqua</h3><p>Mumbai's mobile-games circuit: shipped consumer iOS/Android titles, integrated ad and monetization SDKs, learned how games make money and keep players.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="certification" class="wrap">
+  <p class="kicker reveal">Certification</p>
+  <div class="career-row reveal" style="border-top:none; padding-top:6px">
+    <span class="yrs">Jul 2025</span>
+    <div>
+      <h3>Become a Product Manager · Udemy</h3>
+      <p>13-hour certification by Cole Mercer &amp; Evan Kimbrell — product strategy, roadmapping, customer discovery, MVP planning, stakeholder communication, A/B testing design and go-to-market. <a href="https://ude.my/UC-16879f04-7b8d-406e-9553-501ac4aadda5" target="_blank" rel="noopener">View certificate</a></p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="contact" class="wrap contact-sec">
+  <div>
+    <h2 class="reveal">Want more? Let's chat.</h2>
+    <p class="reveal">Open to growth, monetization and consumer-product roles across industries — an engineer-turned-PM whose subscription, pricing and engagement playbook was forged in gaming and edtech, and works anywhere consumers subscribe.</p>
+    <div class="pill-row reveal">
+      <button class="btn" id="copyEmail" type="button">✉ james.louis25@gmail.com <span id="copyState" aria-live="polite"></span></button>
+      <a class="btn ghost" href="mailto:james.louis25@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/jlopm" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="assets/James_Louis_PM_Resume.pdf" target="_blank" rel="noopener" download>Download resume (PDF)</a>
+    </div>
+  </div>
+  <div class="photo reveal">
+    <img src="assets/james.jpg" alt="James Louis standing, smiling" loading="lazy">
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© <span id="year">2026</span> James Louis · Mumbai, India</span>
+  <span><a href="#top">Back to top ↑</a></span>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Scroll reveal with gentle stagger
+(function(){
+  var items = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ items.forEach(function(el){el.classList.add('in');}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var el = e.target;
+        var siblings = Array.prototype.filter.call(el.parentNode.children, function(c){return c.classList && c.classList.contains('reveal') && !c.classList.contains('in');});
+        var idx = siblings.indexOf(el);
+        setTimeout(function(){ el.classList.add('in'); }, Math.max(0, idx) * 90);
+        io.unobserve(el);
+      }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+  items.forEach(function(el){ io.observe(el); });
+  // reveal anything already above the fold immediately
+  window.addEventListener('load', function(){
+    items.forEach(function(el){
+      if(el.getBoundingClientRect().top < window.innerHeight && !el.classList.contains('in')) el.classList.add('in');
+    });
+  });
+})();
+
+// Email copy
+(function(){
+  var btn=document.getElementById('copyEmail'), state=document.getElementById('copyState');
+  if(!btn) return;
+  btn.addEventListener('click', function(){
+    var email='james.louis25@gmail.com';
+    function done(){ state.textContent=' · copied'; state.className='copied'; setTimeout(function(){state.textContent='';},2000); }
+    function fallback(){ state.textContent=' · select & copy'; setTimeout(function(){state.textContent='';},2500); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done).catch(fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
