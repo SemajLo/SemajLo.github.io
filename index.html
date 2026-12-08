@@ -71,9 +71,13 @@ nav .links a:hover{color:var(--blue); text-decoration:none}
 /* Hero */
 .hero{padding-block:72px 90px}
 .hero .portrait{
-  width:176px; height:auto; border-radius:14px;
-  margin-bottom:46px; box-shadow:0 10px 40px rgba(0,0,0,.18);
+  display:block; position:relative; width:200px; aspect-ratio:1;
+  margin:0 0 40px -14px;
 }
+.hero .portrait img{position:absolute; inset:0; width:100%; height:100%; display:block}
+.hero .portrait .flash{animation:flash 1.2s steps(1,end) infinite}
+@keyframes flash{0%{opacity:0} 50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){ .hero .portrait .flash{animation:none; opacity:0} }
 .hero h1{
   font-size:clamp(34px,6vw,58px); font-weight:700; line-height:1.12; letter-spacing:-.025em;
   max-width:21ch;
@@ -182,12 +186,16 @@ footer a{color:var(--grey)}
 </nav>
 
 <header class="hero wrap">
-  <img class="portrait reveal" src="assets/james-passport.jpg" alt="James Louis" width="360" height="460">
+  <span class="portrait reveal" role="img" aria-label="James Louis">
+    <img src="assets/james-avatar.jpg" alt="" width="640" height="640">
+    <img class="flash" src="assets/james-avatar-yellow.jpg" alt="" width="640" height="640">
+  </span>
   <h1 class="reveal">Hi, I'm James Louis. Currently, I'm a Product Manager at <a href="https://www.kiddopia.com" target="_blank" rel="noopener">Kiddopia</a> based in Mumbai.</h1>
   <p class="sub reveal">I build growth and monetization for consumer subscription products — fifteen years in mobile and games, twelve of them writing and leading the code myself. I speak fluent engineer, think in funnels, and ship — and when the tool my team needs doesn't exist, I build it myself.</p>
   <div class="cta-row reveal">
     <a class="btn" href="#work">See my work</a>
     <a class="btn ghost" href="https://www.linkedin.com/in/jlopm" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="assets/James_Louis_PM_Resume.pdf" target="_blank" rel="noopener" download>Download resume</a>
   </div>
 </header>
 
@@ -282,8 +290,8 @@ footer a{color:var(--grey)}
   </div>
   <div class="work-item reveal">
     <h3>Ratings flow redesign</h3>
-    <p class="meta">Product Manager, Kiddopia · <span class="metric">+380% iOS · +310% Android</span></p>
-    <p>Cut the steps between a happy moment and the native ratings prompt. Ratings volume nearly quintupled on iOS, scaled past 10K in-app rating interactions, with phased regional rollouts to keep measurement clean.</p>
+    <p class="meta">Product Manager, Kiddopia · <span class="metric">~10% → ~50% · 4–5x</span></p>
+    <p>Cut the steps between a happy moment and the native ratings prompt. The share of users reaching the review prompt rose from about 1 in 10 to about 1 in 2: 10–12% to 48–50% on iOS and 45–46% on Android. The lift held across two test iterations (+38 pp on iOS and +35 pp on Android, both times), scaled past 10K in-app rating interactions, and shipped through phased regional rollouts to keep measurement clean.</p>
   </div>
   <div class="work-item reveal">
     <h3>Sign-up rebuild</h3>
@@ -359,6 +367,7 @@ footer a{color:var(--grey)}
       <button class="btn" id="copyEmail" type="button">✉ james.louis25@gmail.com <span id="copyState" aria-live="polite"></span></button>
       <a class="btn ghost" href="mailto:james.louis25@gmail.com">Email me</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/jlopm" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="assets/James_Louis_PM_Resume.pdf" target="_blank" rel="noopener" download>Download resume (PDF)</a>
     </div>
   </div>
   <div class="photo reveal">
