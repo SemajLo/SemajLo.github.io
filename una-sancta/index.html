@@ -17,7 +17,7 @@
 <div class="layout">
 <section class="globe-card"><div class="globe-head"><span><i class="live-dot"></i>EARTH · INTERACTIVE VIEW</span><span id="source-count">CONNECTING TO LOCALMASS</span></div><div class="globe-wrap"><div id="globe" class="globe"></div><div class="hint">DRAG TO ROTATE · SCROLL TO ZOOM · SELECT A MARKER</div></div></section>
 <aside class="side-card">
-<div><div class="eyebrow">The Universal Church</div><h2 class="side-title">Where the faithful gather</h2><p class="muted">Explore published Catholic parish schedules for Holy Mass and Eucharistic Adoration. Each marker represents a source-listed parish, not proof of a live celebration.</p></div>
+<div><div class="eyebrow">The Universal Church</div><h2 class="side-title">Where the faithful gather</h2><p class="muted">Explore reviewed Catholic parish records from official episcopal-conference, diocesan, eparchial and parish sources. Only reviewed records appear as globe markers.</p></div>
 <div class="stats"><div class="stat"><strong id="parish-count">—</strong><span>Parishes loaded</span></div><div class="stat"><strong id="schedule-count">—</strong><span>With schedules</span></div></div>
 <div class="filters"><button class="chip active" data-filter="all">All parishes</button><button class="chip" data-filter="mass">✝ Mass</button><button class="chip" data-filter="adoration">✧ Adoration</button></div>
 <input id="search" class="search" placeholder="Search parish, city, diocese or rite…" aria-label="Search parishes">
@@ -27,7 +27,7 @@
 </aside></div>
 <footer class="foot">
 <strong style="color:#d8b66e">DATA & ECCLESIAL SCOPE</strong><br>
-Parish and service data: <a href="https://localmass.org/data" target="_blank" rel="noopener">LocalMass.org</a> contributors. Location data: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Licensed under ODbL 1.0. LocalMass describes its directory as Catholic-only and includes Latin and Eastern Catholic communities; it is an independent lay project, not an official Vatican or diocesan registry. Its published coverage is primarily the United States, so this is not yet a complete global Catholic registry. Always confirm times with the parish.<br>
+Global source discovery starts with official episcopal directories: <a href="https://www.cbci.in/bishop" target="_blank" rel="noopener">CBCI (India)</a>, <a href="https://www.ccbi.in/" target="_blank" rel="noopener">CCBI (India)</a>, <a href="https://www.cbcew.org.uk/diocese/" target="_blank" rel="noopener">CBCEW (England & Wales)</a>, <a href="https://www.cccb.ca/the-catholic-church-in-canada/directory-of-dioceses-eparchies-ordinariates/" target="_blank" rel="noopener">CCCB (Canada)</a> and <a href="https://catholicdirectory.org.za/" target="_blank" rel="noopener">SACBC (Southern Africa)</a>. Source discovery is not exhaustive worldwide coverage. See the <a href="./DATA-PIPELINE.md">data pipeline and review policy</a>. Always confirm times with the parish.<br>
 <strong class="warn">SCHEDULED ≠ LIVE:</strong> Published timetable windows are estimates only. Una Sancta does not claim to detect a priest celebrating Mass or live Eucharistic Adoration. Parish/diocesan confirmation is not inferred. No Protestant services are intentionally sourced from this Catholic-only directory.
 </footer></main>
 <script src="https://unpkg.com/three"></script><script src="https://unpkg.com/globe.gl"></script>
@@ -48,7 +48,27 @@ function select(p){if(!p)return;selected=p;let entries=p.services.slice(0,30).ma
 if(globe)globe.pointOfView({lat:p.lat,lng:p.lng,altitude:1.3},900);
 weather(p)}
 async function weather(p){$('weather').innerHTML='<span>Weather · '+esc(p.city||p.name)+'</span><strong>Loading…</strong>';try{let r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat+'&longitude='+p.lng+'&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto');let d=await r.json(),c=d.current;$('weather').innerHTML='<span>Weather · '+esc(p.city||p.name)+'</span><strong>'+Math.round(c.temperature_2m)+'°C · '+c.relative_humidity_2m+'% humidity</strong>'}catch(e){$('weather').innerHTML='<span>Weather unavailable</span><strong>—</strong>'}}
-async function load(){try{let r=await fetch('https://localmass.org/api/v1');if(!r.ok)throw Error('API index unavailable');let index=await r.json();let url='https://localmass.org/api/v1/parishes?has_schedule=1&limit=500';let collected=[],cursor='',pages=0;while(url&&pages<5){let resp=await fetch(url);if(!resp.ok)throw Error('Parish API returned '+resp.status);let data=await resp.json();let arr=Array.isArray(data)?data:(data.parishes||data.results||data.items||data.data||[]);collected.push(...arr);cursor=data.next_cursor||data.nextCursor||'';url=cursor?'https://localmass.org/api/v1/parishes?has_schedule=1&limit=500&cursor='+encodeURIComponent(cursor):'';pages++}all=collected.map(normalise).filter(Boolean);if(!all.length)throw Error('No parish records returned in the expected format');update();$('details').innerHTML='<div class="empty"><span class="eyebrow">Source connected</span><br><br>Loaded '+all.length.toLocaleString()+' parish records with schedules from LocalMass. Choose a marker to inspect published services. The current dataset is US-focused, not a complete worldwide registry.</div>'}catch(e){$('source-count').textContent='DATA CONNECTION ERROR';$('parish-list').innerHTML='<div class="empty">Could not load the LocalMass API. '+esc(e.message)+'. The site is online, but parish markers are unavailable until the data endpoint responds.</div>'}}
+async function load(){
+ try{
+  const [pr,qr]=await Promise.all([
+   fetch('./data/parishes.json',{cache:'no-store'}),
+   fetch('./data/diocesan-review-queue.json',{cache:'no-store'})
+  ]);
+  if(!pr.ok)throw Error('Curated global parish feed unavailable');
+  const pd=await pr.json(),qd=qr.ok?await qr.json():{candidates:[]};
+  all=(pd.parishes||[]).map(normalise).filter(Boolean);
+  update();
+  const candidates=qd.candidates||[];
+  $('source-count').textContent='GLOBAL REVIEWED DATA';
+  $('details').innerHTML='<div class="empty"><span class="eyebrow">Global data pipeline</span><br><br>Loaded '+all.length.toLocaleString()+' reviewed parish records. '+candidates.length.toLocaleString()+' diocesan/parish source leads are awaiting human verification. Unreviewed pages are deliberately not shown as Mass or Adoration markers.</div>';
+  if(!all.length){
+   $('parish-list').innerHTML='<div class="empty"><strong>Global source discovery is being built.</strong><br><br>No parish records have passed Catholic affiliation, rite, coordinates and schedule review yet. The crawler candidate queue is not a verified church directory.</div>';
+  }
+ }catch(e){
+  $('source-count').textContent='GLOBAL DATA FEED UNAVAILABLE';
+  $('parish-list').innerHTML='<div class="empty">Could not load the curated global parish feed: '+esc(e.message)+'.</div>';
+ }
+}
 function initGlobe(){if(typeof Globe!=='function'){$('source-count').textContent='GLOBE LIBRARY FAILED TO LOAD';return}globe=Globe()($('globe')).width($('globe').clientWidth).height($('globe').clientHeight).backgroundColor('rgba(0,0,0,0)').globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg').bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png').showAtmosphere(true).atmosphereColor('#6ba6c7').atmosphereAltitude(.17).pointsData([]).pointLat('lat').pointLng('lng').pointAltitude('altitude').pointRadius('radius').pointColor('color').pointLabel('label').onPointClick(d=>{let p=shown.find(x=>x.lat===d.lat&&x.lng===d.lng);if(p)select(p)});globe.controls().autoRotate=true;globe.controls().autoRotateSpeed=.28;globe.controls().enableDamping=true;globe.pointOfView({lat:20,lng:10,altitude:2.15});window.addEventListener('resize',()=>globe.width($('globe').clientWidth).height($('globe').clientHeight))}
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));update()}));$('search').addEventListener('input',update);
 initGlobe();load();
