@@ -1,0 +1,32 @@
+[
+  {
+    "country": "India",
+    "conference": "Catholic Bishops' Conference of India (CBCI)",
+    "url": "https://www.cbci.in/bishop",
+    "notes": "CBCI directory includes Latin, Syro-Malabar and Syro-Malankara bishops."
+  },
+  {
+    "country": "India",
+    "conference": "Conference of Catholic Bishops of India (CCBI)",
+    "url": "https://www.ccbi.in/",
+    "notes": "National body for Latin Catholic bishops; complementary to CBCI."
+  },
+  {
+    "country": "England and Wales",
+    "conference": "Catholic Bishops' Conference of England and Wales",
+    "url": "https://www.cbcew.org.uk/diocese/",
+    "notes": "Official diocesan directory."
+  },
+  {
+    "country": "Canada",
+    "conference": "Canadian Conference of Catholic Bishops (CCCB)",
+    "url": "https://www.cccb.ca/the-catholic-church-in-canada/directory-of-dioceses-eparchies-ordinariates/",
+    "notes": "Lists Latin dioceses, Eastern eparchies/exarchates and ordinariates."
+  },
+  {
+    "country": "Southern Africa",
+    "conference": "Southern African Catholic Bishops' Conference (SACBC)",
+    "url": "https://catholicdirectory.org.za/",
+    "notes": "Official conference directory for ecclesiastical territories."
+  }
+]
