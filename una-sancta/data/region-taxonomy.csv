@@ -1,0 +1,61 @@
+continent_id,continent,region_id,region,country_iso2,country,conference_id,conference,status,province_or_archeparchy,rite,verified_parish_count
+af,Africa,af-southern,Southern Africa,ZA,South Africa,sacbc,Southern African Catholic Bishops' Conference (SACBC),seed_priority,Archdiocese of Cape Town,Latin,0
+af,Africa,af-southern,Southern Africa,ZA,South Africa,sacbc,Southern African Catholic Bishops' Conference (SACBC),seed_priority,Archdiocese of Durban,Latin,0
+af,Africa,af-southern,Southern Africa,ZA,South Africa,sacbc,Southern African Catholic Bishops' Conference (SACBC),seed_priority,Archdiocese of Johannesburg,Latin,0
+af,Africa,af-southern,Southern Africa,ZA,South Africa,sacbc,Southern African Catholic Bishops' Conference (SACBC),seed_priority,Archdiocese of Pretoria,Latin,0
+af,Africa,af-southern,Southern Africa,ZA,South Africa,sacbc,Southern African Catholic Bishops' Conference (SACBC),seed_priority,Archdiocese of Bloemfontein,Latin,0
+af,Africa,af-southern,Southern Africa,BW,Botswana,sacbc,SACBC (member territory),seed_priority,,,0
+af,Africa,af-southern,Southern Africa,SZ,Eswatini,sacbc,SACBC (member territory),seed_priority,,,0
+af,Africa,af-northern,Northern Africa,EG,Egypt,,,planned,,,0
+af,Africa,af-eastern,Eastern Africa,KE,Kenya,,,planned,,,0
+af,Africa,af-western,Western Africa,NG,Nigeria,,,planned,,,0
+af,Africa,af-middle,Middle Africa,CD,Democratic Republic of the Congo,,,planned,,,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Agra,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Bangalore,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Bhopal,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Bombay,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Calcutta,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Cuttack-Bhubaneswar,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Delhi,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Guwahati,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Hyderabad,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Madras and Mylapore,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Madurai,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Patna,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Pondicherry and Cuddalore,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Ranchi,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Shillong,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Trivandrum,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Archdiocese of Visakhapatnam,Latin,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Major Archeparchy of Ernakulam-Angamaly,Syro-Malabar,0
+as,Asia,as-southern,Southern Asia,IN,India,cbci,Conference of Catholic Bishops of India (CBCI),seed_priority,Major Archeparchy of Trivandrum,Syro-Malankara,0
+as,Asia,as-southern,Southern Asia,IN,India,ccbi,Conference of Catholic Bishops of India — Latin (CCBI),seed_priority,Latin Ecclesiastical Provinces of India (132 dioceses),Latin,0
+as,Asia,as-eastern,Eastern Asia,JP,Japan,,,planned,,,0
+as,Asia,as-eastern,Eastern Asia,KR,South Korea,,,planned,,,0
+as,Asia,as-southeastern,South-eastern Asia,PH,Philippines,,,planned,,,0
+as,Asia,as-southeastern,South-eastern Asia,VN,Vietnam,,,planned,,,0
+as,Asia,as-western,Western Asia,LB,Lebanon,,,planned,,,0
+eu,Europe,eu-northern,Northern Europe,GB,United Kingdom (England & Wales),cbcew,Catholic Bishops' Conference of England and Wales (CBCEW),seed_priority,Province of Birmingham,Latin,0
+eu,Europe,eu-northern,Northern Europe,GB,United Kingdom (England & Wales),cbcew,Catholic Bishops' Conference of England and Wales (CBCEW),seed_priority,Province of Cardiff-Menevia,Latin,0
+eu,Europe,eu-northern,Northern Europe,GB,United Kingdom (England & Wales),cbcew,Catholic Bishops' Conference of England and Wales (CBCEW),seed_priority,Province of Liverpool,Latin,0
+eu,Europe,eu-northern,Northern Europe,GB,United Kingdom (England & Wales),cbcew,Catholic Bishops' Conference of England and Wales (CBCEW),seed_priority,Province of Southwark,Latin,0
+eu,Europe,eu-northern,Northern Europe,GB,United Kingdom (England & Wales),cbcew,Catholic Bishops' Conference of England and Wales (CBCEW),seed_priority,Province of Westminster,Latin,0
+eu,Europe,eu-northern,Northern Europe,IE,Ireland,,,planned,,,0
+eu,Europe,eu-western,Western Europe,FR,France,,,planned,,,0
+eu,Europe,eu-western,Western Europe,DE,Germany,,,planned,,,0
+eu,Europe,eu-southern,Southern Europe,VA,Vatican City,,,planned,,,0
+eu,Europe,eu-southern,Southern Europe,IT,Italy,,,planned,,,0
+eu,Europe,eu-southern,Southern Europe,ES,Spain,,,planned,,,0
+eu,Europe,eu-eastern,Eastern Europe,PL,Poland,,,planned,,,0
+na,North America,na-northern,Northern America,CA,Canada,cccb,Canadian Conference of Catholic Bishops (CCCB),seed_priority,Assembly of Western Catholic Bishops,Latin,0
+na,North America,na-northern,Northern America,CA,Canada,cccb,Canadian Conference of Catholic Bishops (CCCB),seed_priority,Assembly of Ontario Catholic Bishops,Latin,0
+na,North America,na-northern,Northern America,CA,Canada,cccb,Canadian Conference of Catholic Bishops (CCCB),seed_priority,Assembly of Quebec Catholic Bishops,Latin,0
+na,North America,na-northern,Northern America,CA,Canada,cccb,Canadian Conference of Catholic Bishops (CCCB),seed_priority,Atlantic Episcopal Assembly,Latin,0
+na,North America,na-northern,Northern America,CA,Canada,cccb,Canadian Conference of Catholic Bishops (CCCB),seed_priority,Ukrainian Greek Catholic Eparchies (Canada),Byzantine,0
+na,North America,na-northern,Northern America,US,United States,,,planned,,,0
+lc,Latin America & the Caribbean,lc-south,South America,BR,Brazil,,,planned,,,0
+lc,Latin America & the Caribbean,lc-south,South America,AR,Argentina,,,planned,,,0
+lc,Latin America & the Caribbean,lc-central,Central America,MX,Mexico,,,planned,,,0
+lc,Latin America & the Caribbean,lc-caribbean,Caribbean,DO,Dominican Republic,,,planned,,,0
+oc,Oceania,oc-anz,Australia and New Zealand,AU,Australia,,,planned,,,0
+oc,Oceania,oc-anz,Australia and New Zealand,NZ,New Zealand,,,planned,,,0
